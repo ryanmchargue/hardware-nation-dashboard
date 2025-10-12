@@ -93,7 +93,7 @@ export function GlobalAddButton() {
       >
         <div className="space-y-4">
           <p className="text-[var(--color-text-secondary)] text-sm mb-6">
-            Choose what you'd like to add to your Hardware Nation workspace:
+            Choose what you&apos;d like to add to your Hardware Nation workspace:
           </p>
           
           <div className="grid grid-cols-1 gap-3">

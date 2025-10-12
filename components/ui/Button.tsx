@@ -12,6 +12,10 @@ export function Button({
   variant = 'primary', 
   children, 
   className = '',
+  onClick,
+  disabled,
+  type,
+  form,
   ...props 
 }: ButtonProps) {
   const baseStyles = 'px-4 py-2 rounded-md font-medium transition-all duration-[180ms] ease-in-out disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center text-sm';
@@ -28,7 +32,10 @@ export function Button({
       whileTap={{ scale: 0.995 }}
       transition={{ duration: 0.18, ease: "easeInOut" }}
       className={`${baseStyles} ${variants[variant]} ${className}`}
-      {...props}
+      onClick={onClick}
+      disabled={disabled}
+      type={type}
+      form={form}
     >
       {children}
     </motion.button>

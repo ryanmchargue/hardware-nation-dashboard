@@ -5,10 +5,11 @@ import { Navigation } from '@/components/Navigation';
 import { Card } from '@/components/ui/Card';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 import { STORAGE_KEYS } from '@/lib/storage';
+import { ContentItem } from '@/types';
 import { Eye, Heart, MessageCircle, Activity } from 'lucide-react';
 
 export default function AnalyticsPage() {
-  const [, , isLoaded] = useLocalStorage<any[]>(
+  const [, , isLoaded] = useLocalStorage<ContentItem[]>(
     STORAGE_KEYS.CONTENT_ITEMS,
     []
   );
@@ -473,7 +474,7 @@ export default function AnalyticsPage() {
           <div className="mt-4 p-3 bg-[#0B0B0B] rounded-lg">
             <p className="text-white/60 text-sm">
               💡 <strong>Tip:</strong> Just check your YouTube channel, copy the public numbers, and paste them here. 
-              It's not scraping - just documenting what's already public!
+              It&apos;s not scraping - just documenting what&apos;s already public!
             </p>
           </div>
         </Card>

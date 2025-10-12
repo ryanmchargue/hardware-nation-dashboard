@@ -6,7 +6,7 @@ export function useSecureStorage<T>(key: string, initialValue: T) {
   const [storedValue, setStoredValue] = useState<T>(() => {
     try {
       const item = secureGetItem(key);
-      return item !== null ? item : initialValue;
+      return item !== null ? (item as T) : initialValue;
     } catch (error) {
       console.error(`Error reading secure storage key "${key}":`, error);
       return initialValue;

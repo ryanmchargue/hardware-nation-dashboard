@@ -1,8 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Plus, MapPin, Camera, CheckCircle, Clock, AlertCircle } from 'lucide-react';
+import { Plus, MapPin, CheckCircle, Clock, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
@@ -29,10 +28,15 @@ const statusColors = {
 export default function SpacePage() {
   const [zones, setZones] = useLocalStorage<SpaceZone[]>(STORAGE_KEYS.SPACE_ZONES, []);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [newZone, setNewZone] = useState({
+  const [newZone, setNewZone] = useState<{
+    zone: string;
+    description: string;
+    status: 'Planned' | 'In Progress' | 'Complete';
+    photoUrl: string;
+  }>({
     zone: '',
     description: '',
-    status: 'Planned' as const,
+    status: 'Planned',
     photoUrl: '',
   });
 
@@ -279,7 +283,7 @@ export default function SpacePage() {
               </label>
               <select
                 value={newZone.status}
-                onChange={(e) => setNewZone({ ...newZone, status: e.target.value as any })}
+                onChange={(e) => setNewZone({ ...newZone, status: e.target.value as 'Planned' | 'In Progress' | 'Complete' })}
                 className="w-full bg-[var(--color-surface)] border border-[var(--color-border)] rounded-md px-3 py-2 text-[var(--color-text-primary)] text-sm focus:outline-none focus:border-[var(--color-accent-primary)] focus:ring-2 focus:ring-[rgba(0,180,255,0.1)]"
               >
                 <option value="Planned">Planned</option>

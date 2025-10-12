@@ -34,14 +34,14 @@ export function verifyPassword(password: string): boolean {
 }
 
 // Encrypt data before storing in localStorage
-export function encryptData(data: any): string {
+export function encryptData(data: unknown): string {
   const jsonString = JSON.stringify(data);
   const encrypted = CryptoJS.AES.encrypt(jsonString, SECURITY_CONFIG.ENCRYPTION_KEY).toString();
   return encrypted;
 }
 
 // Decrypt data from localStorage
-export function decryptData(encryptedData: string): any {
+export function decryptData(encryptedData: string): unknown {
   try {
     const bytes = CryptoJS.AES.decrypt(encryptedData, SECURITY_CONFIG.ENCRYPTION_KEY);
     const decryptedString = bytes.toString(CryptoJS.enc.Utf8);
@@ -70,7 +70,7 @@ export function validateSession(): boolean {
     const encryptedSession = localStorage.getItem(SECURITY_CONFIG.SESSION_KEY);
     if (!encryptedSession) return false;
     
-    const sessionData = decryptData(encryptedSession);
+    const sessionData = decryptData(encryptedSession) as { expiresAt: number };
     if (!sessionData) return false;
     
     const now = Date.now();
@@ -95,13 +95,13 @@ export function clearSession(): void {
 }
 
 // Secure storage wrapper
-export function secureSetItem(key: string, value: any): void {
+export function secureSetItem(key: string, value: unknown): void {
   const encryptedKey = SECURITY_CONFIG.ENCRYPTED_PREFIX + key;
   const encryptedValue = encryptData(value);
   localStorage.setItem(encryptedKey, encryptedValue);
 }
 
-export function secureGetItem(key: string): any {
+export function secureGetItem(key: string): unknown {
   const encryptedKey = SECURITY_CONFIG.ENCRYPTED_PREFIX + key;
   const encryptedValue = localStorage.getItem(encryptedKey);
   if (!encryptedValue) return null;

@@ -4,7 +4,7 @@ import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Navigation } from '@/components/Navigation';
 import { SampleDataLoader } from '@/components/SampleDataLoader';
-import { BookOpen, LayoutDashboard, BarChart3, Library, Plus, TrendingUp, Lightbulb, Package, MapPin, Calendar, Users, Target, Zap } from 'lucide-react';
+import { BookOpen, LayoutDashboard, BarChart3, Plus, TrendingUp, Lightbulb, Package, MapPin, Calendar, Users, Target, Zap } from 'lucide-react';
 import Link from 'next/link';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 import { JournalEntry, ContentItem, EquipmentRequest, IdeaCard, SpaceZone } from '@/types';
@@ -107,7 +107,7 @@ export default function Dashboard() {
                 Content Command Center
               </h2>
               <p className="text-lg text-[var(--color-text-muted)] max-w-2xl leading-relaxed">
-                Your sophisticated workspace for content strategy, creative operations, and team collaboration
+                Central command for Hardware Nation content operations
               </p>
             </div>
             <div className="text-right">
@@ -399,7 +399,7 @@ export default function Dashboard() {
                 </div>
               </div>
               <div className="text-2xl font-bold text-[var(--color-text-primary)] mb-1">
-                {contentItems.filter(item => item.status === 'ready-to-post').length}
+                {contentItems.filter(item => item.status === 'editing').length}
               </div>
               <div className="text-xs text-[var(--color-text-secondary)]">
                 Ready to publish

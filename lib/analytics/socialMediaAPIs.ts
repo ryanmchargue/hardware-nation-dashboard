@@ -107,14 +107,14 @@ export class YouTubeAPI {
       const data = await response.json();
       
       // Get detailed stats for each video
-      const videoIds = data.items.map((item: any) => item.id.videoId).join(',');
+      const videoIds = data.items.map((item: { id: { videoId: string } }) => item.id.videoId).join(',');
       const statsResponse = await fetch(
         `https://www.googleapis.com/youtube/v3/videos?part=statistics&id=${videoIds}&key=${this.apiKey}`
       );
       
       const statsData = await statsResponse.json();
       
-      return data.items.map((item: any, index: number) => {
+      return data.items.map((item: { id: { videoId: string }; snippet: { title: string; publishedAt: string } }, index: number) => {
         const stats = statsData.items[index]?.statistics;
         return {
           id: item.id.videoId,
@@ -193,7 +193,7 @@ export class InstagramAPI {
       
       const data = await response.json();
       
-      return data.data.map((post: any) => ({
+      return data.data.map((post: { id: string; caption?: string; like_count?: number; comments_count?: number; timestamp: string; permalink: string }) => ({
         id: post.id,
         platform: 'Instagram',
         caption: post.caption || '',
@@ -321,7 +321,9 @@ export class SocialMediaAnalyticsManager {
     const today = new Date().toDateString();
     const lastReset = localStorage.getItem(`rate_limit_reset_${platform}`);
     if (lastReset !== today) {
-      tracker.callsToday = 0;
+      if ('callsToday' in tracker) {
+        tracker.callsToday = 0;
+      }
       localStorage.setItem(`rate_limit_reset_${platform}`, today);
     }
     
@@ -329,7 +331,7 @@ export class SocialMediaAnalyticsManager {
     switch (platform) {
       case 'youtube':
         // 10,000 quota units per day (conservative limit)
-        if (tracker.callsToday >= 100) {
+        if ('callsToday' in tracker && tracker.callsToday >= 100) {
           console.warn('YouTube API rate limit approached - stopping requests');
           return false;
         }
@@ -343,7 +345,7 @@ export class SocialMediaAnalyticsManager {
         break;
       case 'tiktok':
         // Conservative limit for TikTok
-        if (tracker.callsToday >= 50) {
+        if ('callsToday' in tracker && tracker.callsToday >= 50) {
           console.warn('TikTok API rate limit approached - stopping requests');
           return false;
         }
@@ -358,9 +360,11 @@ export class SocialMediaAnalyticsManager {
     const tracker = this.rateLimitTracker[platform as keyof typeof this.rateLimitTracker];
     
     tracker.lastCall = now;
-    tracker.callsToday++;
+    if ('callsToday' in tracker) {
+      tracker.callsToday++;
+    }
     
-    if (platform === 'instagram') {
+    if (platform === 'instagram' && 'callsThisHour' in tracker) {
       tracker.callsThisHour++;
       // Reset hourly counter
       setTimeout(() => {

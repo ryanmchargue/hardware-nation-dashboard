@@ -51,7 +51,7 @@ export function Textarea({ label, className = '', rows = 4, ...props }: Textarea
           resize-none
           ${className}
         `}
-        {...props as any}
+        {...(props as React.TextareaHTMLAttributes<HTMLTextAreaElement>)}
       />
     </div>
   );

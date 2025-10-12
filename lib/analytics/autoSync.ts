@@ -146,7 +146,7 @@ class AutoSyncManager {
 
   private async checkForAlerts(analyticsData: AnalyticsData[]): Promise<void> {
     // Check for significant changes that might warrant alerts
-    const previousData = getLocalStorage('hn_previous_analytics', []);
+    const previousData = getLocalStorage('hn_previous_analytics', []) as AnalyticsData[];
     
     analyticsData.forEach(current => {
       const previous = previousData.find(p => p.platform === current.platform);
@@ -192,7 +192,16 @@ class AutoSyncManager {
     percentage?: number;
   }): void {
     // Store alert in localStorage for dashboard display
-    const alerts = getLocalStorage('hn_alerts', []);
+    const alerts = getLocalStorage('hn_alerts', []) as Array<{
+      id: string;
+      timestamp: string;
+      read: boolean;
+      type: string;
+      platform: string;
+      message: string;
+      value: number;
+      percentage?: number;
+    }>;
     alerts.push({
       ...alert,
       id: Date.now().toString(),

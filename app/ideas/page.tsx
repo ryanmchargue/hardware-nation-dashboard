@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { Plus, Lightbulb, Send, Filter, Tag } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -19,11 +18,16 @@ export default function IdeasPage() {
   const [ideas, setIdeas] = useLocalStorage<IdeaCard[]>(STORAGE_KEYS.IDEA_CARDS, []);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
-  const [newIdea, setNewIdea] = useState({
+  const [newIdea, setNewIdea] = useState<{
+    title: string;
+    type: 'short-form' | 'long-form' | 'collab';
+    hook: string;
+    tags: string[];
+  }>({
     title: '',
-    type: 'short-form' as const,
+    type: 'short-form',
     hook: '',
-    tags: [] as string[],
+    tags: [],
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -213,7 +217,7 @@ export default function IdeasPage() {
               </label>
               <select
                 value={newIdea.type}
-                onChange={(e) => setNewIdea({ ...newIdea, type: e.target.value as any })}
+                onChange={(e) => setNewIdea({ ...newIdea, type: e.target.value as 'short-form' | 'long-form' | 'collab' })}
                 className="w-full bg-[var(--color-surface)] border border-[var(--color-border)] rounded-md px-3 py-2 text-[var(--color-text-primary)] text-sm focus:outline-none focus:border-[var(--color-accent-primary)] focus:ring-2 focus:ring-[rgba(0,180,255,0.1)]"
               >
                 <option value="short-form">Short Form</option>

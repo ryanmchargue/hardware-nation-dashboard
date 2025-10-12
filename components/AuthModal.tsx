@@ -57,7 +57,7 @@ export function AuthModal({ isOpen, onAdminLogin, onViewerLogin }: AuthModalProp
         {mode === 'select' && (
           <>
             <p className="text-white/60 text-center mb-6">
-              Choose how you'd like to access the dashboard
+              Choose how you&apos;d like to access the dashboard
             </p>
             
             <div className="space-y-4">

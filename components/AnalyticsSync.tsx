@@ -20,7 +20,7 @@ export function AnalyticsSync({ onSyncComplete }: SyncStatusProps) {
   const [nextSync, setNextSync] = useState<string>('');
   const [isEnabled, setIsEnabled] = useState(true);
   const [showSettings, setShowSettings] = useState(false);
-  const [alerts, setAlerts] = useState<any[]>([]);
+  const [alerts, setAlerts] = useState<Array<{ id: string; type: string; message: string; timestamp: string }>>([]);
 
   useEffect(() => {
     initializeSync();
@@ -71,7 +71,7 @@ export function AnalyticsSync({ onSyncComplete }: SyncStatusProps) {
 
   const loadAlerts = () => {
     const storedAlerts = getLocalStorage('hn_alerts', []);
-    const unreadAlerts = storedAlerts.filter((alert: any) => !alert.read);
+    const unreadAlerts = storedAlerts.filter((alert: { read?: boolean }) => !alert.read);
     setAlerts(unreadAlerts.slice(-5)); // Show last 5 alerts
   };
 
@@ -250,7 +250,7 @@ export function AnalyticsSync({ onSyncComplete }: SyncStatusProps) {
                 <div>
                   <h4 className="text-green-400 font-medium mb-1">Manual Data Entry Active</h4>
                   <p className="text-green-300/80 text-sm mb-3">
-                    Simply document the public view/like counts from your YouTube videos. No API needed - just documenting what's already public!
+                    Simply document the public view/like counts from your YouTube videos. No API needed - just documenting what&apos;s already public!
                   </p>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">

@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { Plus, Package, DollarSign, Download, AlertTriangle, CheckCircle, Clock, Truck } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -31,12 +30,19 @@ const priorityColors = {
 export default function EquipmentPage() {
   const [requests, setRequests] = useLocalStorage<EquipmentRequest[]>(STORAGE_KEYS.EQUIPMENT_REQUESTS, []);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [newRequest, setNewRequest] = useState({
+  const [newRequest, setNewRequest] = useState<{
+    item: string;
+    purpose: string;
+    cost: string;
+    priority: 'High' | 'Medium' | 'Low';
+    status: 'Pending' | 'Approved' | 'Purchased' | 'Delivered';
+    notes: string;
+  }>({
     item: '',
     purpose: '',
     cost: '',
-    priority: 'Medium' as const,
-    status: 'Pending' as const,
+    priority: 'Medium',
+    status: 'Pending',
     notes: '',
   });
 
@@ -331,7 +337,7 @@ export default function EquipmentPage() {
                 </label>
                 <select
                   value={newRequest.priority}
-                  onChange={(e) => setNewRequest({ ...newRequest, priority: e.target.value as any })}
+                  onChange={(e) => setNewRequest({ ...newRequest, priority: e.target.value as 'High' | 'Medium' | 'Low' })}
                   className="w-full bg-[var(--color-surface)] border border-[var(--color-border)] rounded-md px-3 py-2 text-[var(--color-text-primary)] text-sm focus:outline-none focus:border-[var(--color-accent-primary)] focus:ring-2 focus:ring-[rgba(0,180,255,0.1)]"
                 >
                   <option value="Low">Low</option>
@@ -346,7 +352,7 @@ export default function EquipmentPage() {
                 </label>
                 <select
                   value={newRequest.status}
-                  onChange={(e) => setNewRequest({ ...newRequest, status: e.target.value as any })}
+                  onChange={(e) => setNewRequest({ ...newRequest, status: e.target.value as 'Pending' | 'Approved' | 'Purchased' | 'Delivered' })}
                   className="w-full bg-[var(--color-surface)] border border-[var(--color-border)] rounded-md px-3 py-2 text-[var(--color-text-primary)] text-sm focus:outline-none focus:border-[var(--color-accent-primary)] focus:ring-2 focus:ring-[rgba(0,180,255,0.1)]"
                 >
                   <option value="Pending">Pending</option>

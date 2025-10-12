@@ -7,7 +7,7 @@ interface AuditEvent {
   ipAddress?: string;
   userAgent?: string;
   success: boolean;
-  details?: any;
+  details?: Record<string, unknown>;
   severity: 'low' | 'medium' | 'high' | 'critical';
 }
 
@@ -106,7 +106,7 @@ class AuditLogger {
 // Convenience functions
 export const auditLogger = AuditLogger.getInstance();
 
-export function logAuthAttempt(success: boolean, details?: any): void {
+export function logAuthAttempt(success: boolean, details?: Record<string, unknown>): void {
   auditLogger.log({
     action: 'login_attempt',
     resource: 'authentication',
@@ -125,7 +125,7 @@ export function logDataAccess(resource: string, action: string, success: boolean
   });
 }
 
-export function logSecurityEvent(event: string, details?: any): void {
+export function logSecurityEvent(event: string, details?: Record<string, unknown>): void {
   auditLogger.log({
     action: 'security_event',
     resource: 'system',
