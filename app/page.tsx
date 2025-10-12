@@ -4,6 +4,7 @@ import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Navigation } from '@/components/Navigation';
 import { SampleDataLoader } from '@/components/SampleDataLoader';
+import { SecurityMonitor } from '@/components/SecurityMonitor';
 import { BookOpen, LayoutDashboard, BarChart3, Library, Plus, TrendingUp, Lightbulb, Package, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
@@ -245,6 +246,11 @@ export default function Dashboard() {
               </Button>
             </Link>
           </Card>
+        </div>
+
+        {/* Security Monitor */}
+        <div className="mb-8">
+          <SecurityMonitor />
         </div>
 
         {/* Recent Activity */}
