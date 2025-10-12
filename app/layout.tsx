@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { GlobalAddButton } from "@/components/GlobalAddButton";
+import { SecureAuth } from "@/components/SecureAuth";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -24,8 +25,10 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.variable} antialiased`}>
         <ThemeProvider>
-          {children}
-          <GlobalAddButton />
+          <SecureAuth>
+            {children}
+            <GlobalAddButton />
+          </SecureAuth>
         </ThemeProvider>
       </body>
     </html>

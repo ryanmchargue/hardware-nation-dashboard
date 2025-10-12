@@ -34,12 +34,16 @@ export function removeLocalStorage(key: string): void {
 
 // Storage keys
 export const STORAGE_KEYS = {
-  JOURNAL_ENTRIES: 'hn_journal_entries',
-  CONTENT_ITEMS: 'hn_content_items',
-  REFERENCE_VIDEOS: 'hn_reference_videos',
-  ANALYTICS_DATA: 'hn_analytics_data',
-  EQUIPMENT_REQUESTS: 'hn_equipment_requests',
-  IDEA_CARDS: 'hn_idea_cards',
-  SPACE_ZONES: 'hn_space_zones',
+  JOURNAL_ENTRIES: 'journal_entries',
+  CONTENT_ITEMS: 'content_items',
+  REFERENCE_VIDEOS: 'reference_videos',
+  ANALYTICS_DATA: 'analytics_data',
+  EQUIPMENT_REQUESTS: 'equipment_requests',
+  IDEA_CARDS: 'idea_cards',
+  SPACE_ZONES: 'space_zones',
+  YOUTUBE_VIDEOS: 'youtube_videos',
+  TIKTOK_VIDEOS: 'tiktok_videos',
+  X_POSTS: 'x_posts',
+  INSTAGRAM_POSTS: 'instagram_posts',
 } as const;
 

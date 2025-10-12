@@ -31,7 +31,7 @@ export default function Dashboard() {
     comments: number;
     replies: number;
     lastUpdated: string;
-  }>>('hn_youtube_videos', []);
+  }>>(STORAGE_KEYS.YOUTUBE_VIDEOS, []);
   
   const [tiktokVideos] = useLocalStorage<Array<{
     id: string;
@@ -43,7 +43,7 @@ export default function Dashboard() {
     comments: number;
     shares: number;
     lastUpdated: string;
-  }>>('hn_tiktok_videos', []);
+  }>>(STORAGE_KEYS.TIKTOK_VIDEOS, []);
   
   const [xPosts] = useLocalStorage<Array<{
     id: string;
@@ -55,7 +55,7 @@ export default function Dashboard() {
     comments: number;
     reposts: number;
     lastUpdated: string;
-  }>>('hn_x_posts', []);
+  }>>(STORAGE_KEYS.X_POSTS, []);
   
   const [instagramPosts] = useLocalStorage<Array<{
     id: string;
@@ -67,7 +67,7 @@ export default function Dashboard() {
     comments: number;
     shares: number;
     lastUpdated: string;
-  }>>('hn_instagram_posts', []);
+  }>>(STORAGE_KEYS.INSTAGRAM_POSTS, []);
 
   // Calculate total analytics
   const totalViews = youtubeVideos.reduce((sum, v) => sum + v.views, 0) +

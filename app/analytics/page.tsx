@@ -24,7 +24,7 @@ export default function AnalyticsPage() {
     comments: number;
     replies: number;
     lastUpdated: string;
-  }>>('hn_youtube_videos', []);
+  }>>(STORAGE_KEYS.YOUTUBE_VIDEOS, []);
   
   const [tiktokVideos, setTiktokVideos] = useLocalStorage<Array<{
     id: string;
@@ -36,7 +36,7 @@ export default function AnalyticsPage() {
     comments: number;
     shares: number;
     lastUpdated: string;
-  }>>('hn_tiktok_videos', []);
+  }>>(STORAGE_KEYS.TIKTOK_VIDEOS, []);
   
   const [xPosts, setXPosts] = useLocalStorage<Array<{
     id: string;
@@ -48,7 +48,7 @@ export default function AnalyticsPage() {
     comments: number;
     reposts: number;
     lastUpdated: string;
-  }>>('hn_x_posts', []);
+  }>>(STORAGE_KEYS.X_POSTS, []);
   
   const [instagramPosts, setInstagramPosts] = useLocalStorage<Array<{
     id: string;
@@ -60,7 +60,7 @@ export default function AnalyticsPage() {
     comments: number;
     shares: number;
     lastUpdated: string;
-  }>>('hn_instagram_posts', []);
+  }>>(STORAGE_KEYS.INSTAGRAM_POSTS, []);
   
   const [selectedPlatform, setSelectedPlatform] = useState('youtube');
   const [newVideo, setNewVideo] = useState({
