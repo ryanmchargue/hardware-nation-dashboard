@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Dark Theme (Default - Studio/Content Mode) */
+  --color-bg: #0C0C0D;
+  --color-surface: #151517;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-hover: rgba(255, 255, 255, 0.12);
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #A0A0A0;
+  --color-text-muted: #6C6C6C;
+  --color-accent-primary: #00B4FF;
+  --color-accent-secondary: #8888FF;
+  --color-chart-grid: rgba(255, 255, 255, 0.05);
+  
+  /* Kanban Status Dots */
+  --color-status-idea: #9AA0A6;
+  --color-status-scripted: #A78BFA;
+  --color-status-filmed: #FACC15;
+  --color-status-editing: #60A5FA;
+  --color-status-posted: #22C55E;
+  --color-status-reflection: #FFFFFF;
+  
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  
+  /* Spacing */
+  --spacing-base: 8px;
+  --spacing-section-y: 48px;
+  --spacing-container-x: 24px;
+  --spacing-card-pad: 16px;
+  
+  /* Radii */
+  --radius-card: 6px;
+  --radius-button: 6px;
+  --radius-input: 6px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --background: #0C0C0D;
+  --foreground: #FFFFFF;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+/* Light Theme (Operations/Planning Mode) */
+[data-theme="light"] {
+  --color-bg: #F6F7F8;
+  --color-surface: #FFFFFF;
+  --color-border: rgba(0, 0, 0, 0.06);
+  --color-border-hover: rgba(0, 0, 0, 0.10);
+  --color-text-primary: #1B1B1B;
+  --color-text-secondary: #5C5C5C;
+  --color-text-muted: #8C8C8C;
+  --color-accent-primary: #007AFF;
+  --color-accent-secondary: #5856D6;
+  --color-chart-grid: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .shadow-card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .shadow-card-hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Typography Scale */
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+
+p, span, label {
+  font-weight: 400;
+}
+
+/* Premium scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+  transition: background 150ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Selection */
+::selection {
+  background: rgba(0, 180, 255, 0.2);
+  color: white;
+}
+
+/* Smooth transitions (180ms per manifest) */
+button, a, input, textarea, select {
+  transition: all 180ms ease-in-out;
+}
+
+/* Clean focus states */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--color-accent-primary);
+  box-shadow: 0 0 0 2px rgba(0, 180, 255, 0.1);
+}
+
+/* Card shadow tokens */
+.shadow-card {
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+}
+
+.shadow-card-hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Status dot utility classes */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot-idea { background: var(--color-status-idea); }
+.status-dot-scripted { background: var(--color-status-scripted); }
+.status-dot-filmed { background: var(--color-status-filmed); }
+.status-dot-editing { background: var(--color-status-editing); }
+.status-dot-posted { background: var(--color-status-posted); }
+.status-dot-reflection { background: var(--color-status-reflection); }
+
+/* Animations (subtle, deterministic) */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 180ms ease-in-out;
+}
+
+/* Shared header pattern utility */
+.page-header {
+  margin-bottom: var(--spacing-section-y);
+}
+
+.page-header h1 {
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}

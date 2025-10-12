@@ -1,0 +1,108 @@
+{
+  "name": "HN-Content Hub",
+  "version": "1.0.0",
+  "uiOnly": true,
+  "allowEdits": [
+    "apps/web/**/app/(routes)/**/page.@(tsx|jsx)",
+    "apps/web/**/components/**/*.@(tsx|jsx|ts|js)",
+    "apps/web/**/styles/**/*.@(css|ts)",
+    "apps/web/**/lib/ui/**/*.@(ts|tsx)",
+    "apps/web/**/app/globals.css"
+  ],
+  "denyEdits": [
+    "**/server/**/*",
+    "**/api/**/*",
+    "**/db/**/*",
+    "**/scripts/**/*",
+    "**/*.sql",
+    "**/analytics/sync/**/*",
+    "**/app/**/actions.@(ts|tsx|js)"
+  ],
+  "routes": {
+    "/": "Dashboard — summary tiles, recent journal, pipeline snapshot, 7-day mini chart",
+    "/journal": "Daily Journal — list, add/edit; calm, scan-friendly entries",
+    "/tracker": "Content Pipeline (Kanban) — Idea→Scripted→Filmed→Editing→Posted→Reflection; drag/drop intact",
+    "/analytics": "Stats & charts — manual entry for now; flat charts; helper text",
+    "/library": "Reference cards — filterable by creator/platform; compact meta row",
+    "/ideas": "Ideation Board — capture content ideas before pipeline; tag filters; send to pipeline",
+    "/equipment": "Equipment Requests — track purchases, justify costs, priority/status management",
+    "/space": "Space Planning — studio zones, equipment placement, setup visualization"
+  },
+  "themes": {
+    "light": {
+      "bg": "#F6F7F8",
+      "surface": "#FFFFFF",
+      "textPrimary": "#1B1B1B",
+      "textSecondary": "#5C5C5C",
+      "textMuted": "#8C8C8C",
+      "accentPrimary": "#007AFF",
+      "accentSecondary": "#5856D6",
+      "border": "rgba(0,0,0,0.06)",
+      "borderHover": "rgba(0,0,0,0.10)",
+      "chartGrid": "rgba(0,0,0,0.05)"
+    },
+    "dark": {
+      "bg": "#0C0C0D",
+      "surface": "#151517",
+      "textPrimary": "#FFFFFF",
+      "textSecondary": "#A0A0A0",
+      "textMuted": "#6C6C6C",
+      "accentPrimary": "#00B4FF",
+      "accentSecondary": "#8888FF",
+      "border": "rgba(255,255,255,0.08)",
+      "borderHover": "rgba(255,255,255,0.12)",
+      "chartGrid": "rgba(255,255,255,0.05)"
+    }
+  },
+  "designTokens": {
+    "colors": {
+      "bg": "#0C0C0D",
+      "surface": "#151517",
+      "border": "rgba(255,255,255,0.06)",
+      "textPrimary": "#FFFFFF",
+      "textSecondary": "#A0A0A0",
+      "textMuted": "#6C6C6C",
+      "accentPrimary": "#00B4FF",
+      "accentSecondary": "#8888FF",
+      "chartGrid": "rgba(255,255,255,0.05)"
+    },
+    "spacing": { "base": 8, "sectionY": 48, "containerX": 24, "cardPad": 16 },
+    "radii": { "card": 6, "button": 6, "input": 6 },
+    "shadows": {
+      "card": "0 1px 6px rgba(0,0,0,0.25)",
+      "hover": "0 4px 12px rgba(0,0,0,0.35)"
+    },
+    "typography": {
+      "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+      "h1": { "size": 28, "weight": 700, "lineHeight": 1.2 },
+      "h2": { "size": 20, "weight": 600, "lineHeight": 1.3 },
+      "body": { "size": 14, "weight": 400, "lineHeight": 1.55 },
+      "label": { "size": 12, "weight": 500, "lineHeight": 1.4 }
+    },
+    "motion": { "durationMs": 180, "easing": "ease-in-out" },
+    "kanbanDots": {
+      "idea": "#9AA0A6",
+      "scripted": "#A78BFA",
+      "filmed": "#FACC15",
+      "editing": "#60A5FA",
+      "posted": "#22C55E",
+      "reflection": "#FFFFFF"
+    }
+  },
+  "componentDefaults": {
+    "card": { "radius": "{radii.card}", "shadow": "{shadows.card}", "padding": "{spacing.cardPad}" },
+    "button": { "radius": "{radii.button}", "motionMs": "{motion.durationMs}" },
+    "chart": { "gridColor": "{designTokens.colors.chartGrid}", "flat": true, "noGradients": true }
+  },
+  "featureFlags": {
+    "reflectionPromptOnPost": true,
+    "cloneCardAction": true,
+    "staleCardReminderDays": 5,
+    "pipelineFilters": ["platform", "owner", "status", "metric:views"]
+  },
+  "commitPolicy": {
+    "granularity": "small",
+    "messageTemplate": "ui: {area} — {change}; no logic touched"
+  }
+}
+
