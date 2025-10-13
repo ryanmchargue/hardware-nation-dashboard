@@ -4,6 +4,8 @@ import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Navigation } from '@/components/Navigation';
 import { SampleDataLoader } from '@/components/SampleDataLoader';
+import { AirtableConfig } from '@/components/AirtableConfig';
+import { AirtableSync } from '@/components/AirtableSync';
 import { BookOpen, LayoutDashboard, BarChart3, Plus, TrendingUp, Lightbulb, Package, MapPin, Calendar, Users, Target, Zap, FileText } from 'lucide-react';
 import Link from 'next/link';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
@@ -348,6 +350,15 @@ export default function Dashboard() {
                 </Button>
               </Link>
             </Card>
+          </div>
+        </div>
+
+        {/* Airtable Integration */}
+        <div className="mb-16">
+          <h2 className="text-2xl font-semibold text-[var(--color-text-primary)] mb-8">Data Integration</h2>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <AirtableConfig />
+            <AirtableSync />
           </div>
         </div>
 
