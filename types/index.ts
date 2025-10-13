@@ -105,3 +105,19 @@ export interface SpaceZone {
   createdAt: string;
 }
 
+// Content Script Types
+export interface ContentScript {
+  id: string;
+  title: string;
+  type: 'short-form' | 'long-form' | 'review' | 'tutorial' | 'unboxing';
+  platform: Platform;
+  status: 'draft' | 'review' | 'approved' | 'filming' | 'published';
+  content: string;
+  duration?: number; // estimated duration in seconds
+  keywords: string[];
+  notes?: string;
+  assignedTo?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+

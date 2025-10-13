@@ -4,10 +4,10 @@ import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Navigation } from '@/components/Navigation';
 import { SampleDataLoader } from '@/components/SampleDataLoader';
-import { BookOpen, LayoutDashboard, BarChart3, Plus, TrendingUp, Lightbulb, Package, MapPin, Calendar, Users, Target, Zap } from 'lucide-react';
+import { BookOpen, LayoutDashboard, BarChart3, Plus, TrendingUp, Lightbulb, Package, MapPin, Calendar, Users, Target, Zap, FileText } from 'lucide-react';
 import Link from 'next/link';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
-import { JournalEntry, ContentItem, EquipmentRequest, IdeaCard, SpaceZone } from '@/types';
+import { JournalEntry, ContentItem, EquipmentRequest, IdeaCard, SpaceZone, ContentScript } from '@/types';
 import { STORAGE_KEYS } from '@/lib/storage';
 import { format } from 'date-fns';
 
@@ -19,6 +19,7 @@ export default function Dashboard() {
   const [equipmentRequests] = useLocalStorage<EquipmentRequest[]>(STORAGE_KEYS.EQUIPMENT_REQUESTS, []);
   const [ideaCards] = useLocalStorage<IdeaCard[]>(STORAGE_KEYS.IDEA_CARDS, []);
   const [spaceZones] = useLocalStorage<SpaceZone[]>(STORAGE_KEYS.SPACE_ZONES, []);
+  const [contentScripts] = useLocalStorage<ContentScript[]>(STORAGE_KEYS.CONTENT_SCRIPTS, []);
   
   // Load social media analytics data
   const [youtubeVideos] = useLocalStorage<Array<{
@@ -89,6 +90,7 @@ export default function Dashboard() {
   const activeRequests = equipmentRequests.filter(req => req.status === 'Pending' || req.status === 'Approved');
   const ideasInReview = ideaCards.slice(0, 3);
   const zonesInProgress = spaceZones.filter(zone => zone.status === 'In Progress');
+  const draftScripts = contentScripts.filter(script => script.status === 'draft');
 
   return (
     <div className="flex min-h-screen">
@@ -254,7 +256,7 @@ export default function Dashboard() {
         {/* Operations Overview */}
         <div className="mb-16">
           <h2 className="text-2xl font-semibold text-[var(--color-text-primary)] mb-8">Operations Overview</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
             <Card className="group hover:shadow-[0_8px_25px_rgba(136,136,255,0.15)] transition-all duration-300 bg-gradient-to-br from-[var(--color-accent-secondary)]/5 to-transparent border-[var(--color-accent-secondary)]/20">
               <div className="flex items-start justify-between mb-6">
                 <div className="flex-1">
@@ -320,6 +322,29 @@ export default function Dashboard() {
               <Link href="/space">
                 <Button variant="secondary" className="w-full border-purple-500/30 hover:border-purple-400 group-hover:shadow-lg transition-all duration-300">
                   Plan Studio
+                </Button>
+              </Link>
+            </Card>
+
+            <Card className="group hover:shadow-[0_8px_25px_rgba(59,130,246,0.15)] transition-all duration-300 bg-gradient-to-br from-blue-500/5 to-transparent border-blue-500/20">
+              <div className="flex items-start justify-between mb-6">
+                <div className="flex-1">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="p-2 bg-blue-500/20 rounded-lg">
+                      <FileText className="text-blue-400" size={20} />
+                    </div>
+                    <h3 className="text-lg font-semibold text-[var(--color-text-primary)]">Content Scripts</h3>
+                  </div>
+                  <p className="text-[var(--color-text-secondary)] text-sm mb-4">
+                    Write and organize content scripts for production
+                  </p>
+                  <div className="text-3xl font-bold text-[var(--color-text-primary)] mb-2">{draftScripts.length}</div>
+                  <div className="text-xs text-[var(--color-text-muted)]">Draft scripts</div>
+                </div>
+              </div>
+              <Link href="/scripts">
+                <Button variant="secondary" className="w-full border-blue-500/30 hover:border-blue-400 group-hover:shadow-lg transition-all duration-300">
+                  Manage Scripts
                 </Button>
               </Link>
             </Card>

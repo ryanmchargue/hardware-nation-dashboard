@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, BookOpen, LayoutDashboard, Lightbulb, Package, MapPin } from 'lucide-react';
+import { Plus, BookOpen, LayoutDashboard, Lightbulb, Package, MapPin, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
@@ -46,6 +46,15 @@ const addOptions = [
     color: 'text-[var(--color-accent-secondary)]',
     bgColor: 'bg-[var(--color-accent-secondary)]/10',
     route: '/equipment',
+  },
+  {
+    id: 'script',
+    title: 'New Content Script',
+    description: 'Create a new script for your content production',
+    icon: FileText,
+    color: 'text-blue-400',
+    bgColor: 'bg-blue-500/10',
+    route: '/scripts',
   },
   {
     id: 'space',

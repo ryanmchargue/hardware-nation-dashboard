@@ -4,13 +4,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Home, BookOpen, LayoutDashboard, BarChart3, Library, Lightbulb, Package, MapPin } from 'lucide-react';
+import { Home, BookOpen, LayoutDashboard, BarChart3, Library, Lightbulb, Package, MapPin, FileText } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 
 const navigation = [
   { name: 'Dashboard', href: '/', icon: Home },
   { name: 'Daily Journal', href: '/journal', icon: BookOpen },
   { name: 'Content Pipeline', href: '/tracker', icon: LayoutDashboard },
+  { name: 'Content Scripts', href: '/scripts', icon: FileText },
   { name: 'Analytics', href: '/analytics', icon: BarChart3 },
   { name: 'Reference Library', href: '/library', icon: Library },
   { name: 'Ideation Board', href: '/ideas', icon: Lightbulb },

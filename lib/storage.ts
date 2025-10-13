@@ -45,5 +45,6 @@ export const STORAGE_KEYS = {
   TIKTOK_VIDEOS: 'tiktok_videos',
   X_POSTS: 'x_posts',
   INSTAGRAM_POSTS: 'instagram_posts',
+  CONTENT_SCRIPTS: 'content_scripts',
 } as const;
 
